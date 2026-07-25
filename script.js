@@ -1,6 +1,3 @@
-// script.js
-// Handles: computer move generation, win/lose/draw logic,
-// statistics tracking (wins/losses/draws/streak), and recent games history.
 
 const emojis = {
   rock: "🪨",
