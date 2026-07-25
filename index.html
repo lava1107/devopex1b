@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- GAME CARD -->
+      <div class="card">
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="choices">
+          <button
+            class="choice-btn"
+            data-choice="rock"
+            onclick="playGame('rock')"
+          >
+            🪨
+          </button>
+          <button
+            class="choice-btn"
+            data-choice="paper"
+            onclick="playGame('paper')"
+          >
+            ✋
+          </button>
+          <button
+            class="choice-btn"
+            data-choice="scissors"
+            onclick="playGame('scissors')"
+          >
+            ✌️
+          </button>
+        </div>
+
+        <div class="battle" id="battleArea" style="display: none">
+          <div class="battle-side">
+            <p class="battle-label">You</p>
+            <div class="battle-icon" id="playerIcon"></div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="battle-side">
+            <p class="battle-label">Computer</p>
+            <div class="battle-icon" id="computerIcon"></div>
+          </div>
+        </div>
+
+        <p class="result-text" id="resultText"></p>
+
+        <button
+          class="play-again-btn"
+          id="playAgainBtn"
+          style="display: none"
+          onclick="resetRound()"
+        >
+          Play Again
+        </button>
+      </div>
+
+      <!-- STATISTICS CARD -->
+      <div class="card">
+        <div class="stats-header">
+          <h2>Statistics</h2>
+          <button class="reset-stats-btn" onclick="resetStats()">
+            Reset Stats
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <p class="stat-value purple" id="totalGames">0</p>
+            <p class="stat-label">Total Games</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value green" id="winsCount">0</p>
+            <p class="stat-label">Wins</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value red" id="lossesCount">0</p>
+            <p class="stat-label">Losses</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value yellow" id="drawsCount">0</p>
+            <p class="stat-label">Draws</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value blue" id="winRate">0%</p>
+            <p class="stat-label">Win Rate</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value orange" id="currentStreak">0</p>
+            <p class="stat-label">Current Streak</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT GAMES CARD -->
+      <div class="card">
+        <h2>Recent Games</h2>
+        <div class="recent-games" id="recentGames">
+          <p class="empty-state">No games played yet</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
